@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bsj1ewvr3noc2"]
+
+[ext_resource type="PackedScene" uid="uid://btluuj5ndjhuo" path="res://world/brick.tscn" id="1_hbrvu"]
+[ext_resource type="Script" uid="uid://c4rxbgqgi7xiu" path="res://scripts/BreakableBrick.gd" id="2_b2r7c"]
+
+[node name="BreakableBrick" unique_id=1627388771 instance=ExtResource("1_hbrvu")]
+script = ExtResource("2_b2r7c")

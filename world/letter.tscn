@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bsbj7e3ulnke4"]
+
+[ext_resource type="Script" uid="uid://dmuhb7fx17ksg" path="res://scripts/letter.gd" id="1_lqphs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1puhw"]
+size = Vector2(11, 12)
+
+[node name="Letter" type="CharacterBody2D" unique_id=141602354]
+collision_layer = 2
+script = ExtResource("1_lqphs")
+
+[node name="Visual" type="Label" parent="." unique_id=1588541173]
+offset_left = -8.0
+offset_top = -12.0
+offset_right = 8.0
+offset_bottom = 12.0
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=996675562]
+shape = SubResource("RectangleShape2D_1puhw")

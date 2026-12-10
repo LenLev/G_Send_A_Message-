@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bwv02dubekg1c"]
+
+[ext_resource type="Script" uid="uid://vv6vkbt1esnu" path="res://scripts/cannon.gd" id="1_gg43x"]
+[ext_resource type="Script" uid="uid://cong1umuqbu06" path="res://scripts/message_ribbon.gd" id="1_ty3hu"]
+[ext_resource type="PackedScene" uid="uid://clq4h1xiah446" path="res://world/receiver.tscn" id="3_gg43x"]
+[ext_resource type="PackedScene" uid="uid://bsj1ewvr3noc2" path="res://world/breakable_brick.tscn" id="4_gg43x"]
+
+[node name="Playfield" type="Control" unique_id=1691853377]
+custom_minimum_size = Vector2(224, 240)
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Level" type="Node2D" parent="." unique_id=1187630570]
+
+[node name="Cannon" type="Node2D" parent="Level" unique_id=1742803402]
+position = Vector2(104, 122)
+rotation = -1.3980556
+script = ExtResource("1_gg43x")
+
+[node name="Barrel" type="ColorRect" parent="Level/Cannon" unique_id=1998415628]
+offset_top = -3.0
+offset_right = 16.0
+offset_bottom = 3.0
+
+[node name="Muzzle" type="Marker2D" parent="Level/Cannon" unique_id=2020383460]
+position = Vector2(16, 0)
+
+[node name="Message" type="Node2D" parent="Level" unique_id=1645353479]
+script = ExtResource("1_ty3hu")
+message_text = "message sent"
+letter_spacing = 8.0
+font_size = 12
+
+[node name="Frame" type="ReferenceRect" parent="." unique_id=342407624]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+border_color = Color(1, 1, 1, 1)
+editor_only = false
+
+[node name="Receiver" parent="." unique_id=1988422875 instance=ExtResource("3_gg43x")]
+position = Vector2(112, 83)
+collision_mask = 2
+
+[node name="BreakableBrick" parent="." unique_id=1627388771 instance=ExtResource("4_gg43x")]
+position = Vector2(139, 27)
+durability = 5
+
+[node name="BreakableBrick2" parent="." unique_id=32964949 instance=ExtResource("4_gg43x")]
+position = Vector2(145, 81)
