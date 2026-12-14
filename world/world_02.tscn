@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://w3o6rir71n1b"]
+
+[ext_resource type="Script" uid="uid://de6k6g5lmcs17" path="res://scripts/world.gd" id="1_x3fxb"]
+[ext_resource type="PackedScene" uid="uid://diuqb5ekl2bqi" path="res://levels/level_02.tscn" id="2_x3fxb"]
+
+[node name="World" type="Control" unique_id=1196616866]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_x3fxb")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1765353841]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Playfield" parent="CenterContainer" unique_id=1691853377 instance=ExtResource("2_x3fxb")]
+layout_mode = 2

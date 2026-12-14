@@ -4,6 +4,13 @@
 [ext_resource type="Script" uid="uid://cong1umuqbu06" path="res://scripts/message_ribbon.gd" id="1_ty3hu"]
 [ext_resource type="PackedScene" uid="uid://clq4h1xiah446" path="res://world/receiver.tscn" id="3_gg43x"]
 [ext_resource type="PackedScene" uid="uid://bsj1ewvr3noc2" path="res://world/breakable_brick.tscn" id="4_gg43x"]
+[ext_resource type="Script" uid="uid://co6lqj1uom8t6" path="res://scripts/paddle.gd" id="5_mllcm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gg43x"]
+size = Vector2(231, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mllcm"]
+size = Vector2(40, 5)
 
 [node name="Playfield" type="Control" unique_id=1691853377]
 custom_minimum_size = Vector2(224, 240)
@@ -14,7 +21,7 @@ anchors_preset = 0
 
 [node name="Cannon" type="Node2D" parent="Level" unique_id=1742803402]
 position = Vector2(104, 122)
-rotation = -1.3980556
+rotation = 1.5338433
 script = ExtResource("1_gg43x")
 
 [node name="Barrel" type="ColorRect" parent="Level/Cannon" unique_id=1998415628]
@@ -28,8 +35,10 @@ position = Vector2(16, 0)
 [node name="Message" type="Node2D" parent="Level" unique_id=1645353479]
 script = ExtResource("1_ty3hu")
 message_text = "message sent"
+speed = 120.0
 letter_spacing = 8.0
 font_size = 12
+next_scene_path = "uid://w3o6rir71n1b"
 
 [node name="Frame" type="ReferenceRect" parent="." unique_id=342407624]
 layout_mode = 1
@@ -42,7 +51,7 @@ border_color = Color(1, 1, 1, 1)
 editor_only = false
 
 [node name="Receiver" parent="." unique_id=1988422875 instance=ExtResource("3_gg43x")]
-position = Vector2(112, 83)
+position = Vector2(200, 26)
 collision_mask = 2
 
 [node name="BreakableBrick" parent="." unique_id=1627388771 instance=ExtResource("4_gg43x")]
@@ -51,3 +60,68 @@ durability = 5
 
 [node name="BreakableBrick2" parent="." unique_id=32964949 instance=ExtResource("4_gg43x")]
 position = Vector2(145, 81)
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1332608655 groups=["hazard"]]
+position = Vector2(111.5, 248)
+
+[node name="Floor_Contr" type="CollisionShape2D" parent="Floor" unique_id=756292695]
+shape = SubResource("RectangleShape2D_gg43x")
+
+[node name="Paddle" type="AnimatableBody2D" parent="." unique_id=804264710]
+position = Vector2(112, 210)
+sync_to_physics = false
+script = ExtResource("5_mllcm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Paddle" unique_id=131184323]
+shape = SubResource("RectangleShape2D_mllcm")
+
+[node name="ColorRect" type="ColorRect" parent="Paddle" unique_id=157846664]
+offset_left = -20.0
+offset_top = -3.0
+offset_right = 20.0
+offset_bottom = 3.0
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=738120929]
+visible = false
+
+[node name="DeliveryCounter" type="Label" parent="HUD" unique_id=696539426]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 48.0
+offset_bottom = 31.0
+
+[node name="ResultsScreen" type="ColorRect" parent="HUD" unique_id=1602843523]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Center" type="CenterContainer" parent="HUD/ResultsScreen" unique_id=49650990]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="VBoxContainer" parent="HUD/ResultsScreen/Center" unique_id=230227186]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="HUD/ResultsScreen/Center/Box" unique_id=1443377566]
+layout_mode = 2
+text = "Results"
+
+[node name="Score" type="Label" parent="HUD/ResultsScreen/Center/Box" unique_id=1985876939]
+layout_mode = 2
+
+[node name="Next" type="Button" parent="HUD/ResultsScreen/Center/Box" unique_id=1396025309]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Next"
+
+[node name="Retry" type="Button" parent="HUD/ResultsScreen/Center/Box" unique_id=2001309349]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Retry"

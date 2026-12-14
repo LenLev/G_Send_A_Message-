@@ -1,5 +1,6 @@
 extends CharacterBody2D
 signal finished(was_delivered: bool)
+const LETTER_BURST := preload("res://world/letter_burst.tscn")
 
 @export var speed: float = 80.0
 @export var launch_angle: float = -30.0
@@ -53,7 +54,9 @@ func _physics_process(delta: float) -> void:
 			break
 
 		var collider := collision.get_collider()
-
+		if collider is Node and collider.is_in_group("hazard"):
+			destroy()
+			return
 		if collider is PhysicsBody2D and collider.is_queued_for_deletion():
 			add_collision_exception_with(collider)
 			motion = collision.get_remainder()
@@ -77,8 +80,12 @@ func _physics_process(delta: float) -> void:
 		velocity.y = -velocity.y
 
 func destroy() -> void:
+	var burst := LETTER_BURST.instantiate() as CPUParticles2D
+	get_parent().add_child(burst)
+	burst.global_position = global_position
+	burst.finished.connect(burst.queue_free)
+	burst.emitting = true
 	finish(false)
-
 
 func finish(was_delivered: bool) -> void:
 	if is_finished:
